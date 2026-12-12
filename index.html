@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate" />
+  <meta name="theme-color" content="#0C2B26" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="WorkNest" />
+  <title>WorkNest App: Book Coworking Spaces</title>
+  <meta name="description" content="The WorkNest mobile web app. Book desks, cabins, clinics, studios and warehouses, manage passes and view your bookings." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/app.css?v=45" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <div class="device-frame">
+  <div class="app-shell">
+    <div class="home-statusbar" aria-hidden="true">
+      <span>9:41</span>
+      <span class="dynamic-island"></span>
+      <span class="status-icons">
+        <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor" aria-hidden="true"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+        <svg width="16" height="12" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 9a12 12 0 0 1 16 0M7.5 12.5a8 8 0 0 1 9 0"/><circle cx="12" cy="16" r="1.4" fill="currentColor" stroke="none"/></svg>
+        <svg width="25" height="12" viewBox="0 0 27 12" aria-hidden="true"><rect x="0.7" y="0.7" width="21" height="10.6" rx="3" fill="none" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.2"/><rect x="2.2" y="2.2" width="15" height="7.6" rx="1.6" fill="currentColor"/><path d="M24 4v4a2.2 2.2 0 0 0 0-4Z" fill="currentColor" fill-opacity="0.5"/></svg>
+      </span>
+    </div>
+    <header class="app-header home-header">
+      <button type="button" class="app-logo-mark app-logo-mark-btn" data-nav="home" aria-label="WorkNest home">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M6 22c3.2-6.4 6.4-9.6 10-9.6 3.8 0 6.4 2.7 6.4 6.4 0 4.3-3.2 7.4-8.6 7.4-3.2 0-5.4-1.3-7.8-4.2Z" stroke="#F5A524" stroke-width="2.3" stroke-linecap="round"/><path d="M6 22c2.4 1.2 7.4 2 10.6-1.2" stroke="#FFFEF9" stroke-width="2.3" stroke-linecap="round"/></svg>
+      </button>
+      <label class="loc-wrap">
+        <span class="loc-small">Dashboard</span>
+        <span class="loc-select">
+          <select id="homeCity" aria-label="Choose your city">
+            <option selected>New Delhi</option>
+            <option>Gurugram</option>
+            <option>Hyderabad</option>
+            <option>Bengaluru</option>
+            <option>Mumbai</option>
+            <option>Pune</option>
+          </select>
+        </span>
+      </label>
+      <button type="button" class="icon-circle-btn" id="headerSearchBtn" aria-label="Search spaces">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.8-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button type="button" class="icon-circle-btn bell-amber" id="bellBtn" aria-label="Notifications">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15L6 16Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 21a2.2 2.2 0 0 0 4 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span class="app-bell-dot" aria-hidden="true"></span>
+      </button>
+    </header>
+
+    <main class="app-main">
+            <!-- HOME (main screen: original layout, WorkNest editorial style) -->
+      <section class="app-view" data-view="home">
+
+        <!-- Hero with integrated search -->
+        <div class="hero2">
+          <div class="hero2-in">
+            <span class="hero-eyebrow">WorkNest · 6 cities</span>
+            <h1>Find a space where <em>great work</em> happens</h1>
+            <p>Desks, cabins, clinics, studios and warehouses — book by the hour, day or month, with no lock-in.</p>
+            <button type="button" class="hero-search" id="heroSearchBtn" aria-label="Search spaces">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.6" stroke="currentColor" stroke-width="1.8"/></svg>
+              <span class="hero-search-txt"><strong>New Delhi</strong><small>Space · Destination · Pass</small></span>
+              <span class="hero-search-btn"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.8-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+            </button>
+            <div class="hero-stats">
+              <div><strong>40+</strong><span>Locations</span></div>
+              <div><strong>12,000+</strong><span>Members</span></div>
+              <div><strong>4.9★</strong><span>Member rating</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick actions -->
+        <nav class="quick-row" aria-label="Quick actions">
+          <button type="button" class="quick-action" data-quick="new">
+            <span class="quick-icon quick-icon-pine"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+            <span>New Booking</span>
+          </button>
+          <button type="button" class="quick-action" data-quick="passes">
+            <span class="quick-icon quick-icon-amber"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1.5a2.5 2.5 0 0 0 0 5V16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1.5a2.5 2.5 0 0 0 0-5V8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14.5 6v12" stroke="currentColor" stroke-width="1.8" stroke-dasharray="2.5 2.5" stroke-linecap="round"/></svg></span>
+            <span>My Passes</span>
+          </button>
+          <button type="button" class="quick-action" data-quick="invoices">
+            <span class="quick-icon quick-icon-amber"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21V3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8h6M9 12h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <span>Invoices</span>
+          </button>
+          <button type="button" class="quick-action" data-quick="support">
+            <span class="quick-icon quick-icon-amber"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="3" y="13" width="4" height="6" rx="1.6" stroke="currentColor" stroke-width="1.8"/><rect x="17" y="13" width="4" height="6" rx="1.6" stroke="currentColor" stroke-width="1.8"/><path d="M19 19a4 4 0 0 1-4 3h-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <span>Support</span>
+          </button>
+        </nav>
+
+        <!-- Space-type bento -->
+        <section class="home-sec" id="workspaceCats">
+          <div class="home-sec-head">
+            <div>
+              <h2 class="home-sec-title">Start with a space type</h2>
+              <p class="home-sec-sub">Pick a setting, we’ll show matching WorkNest spaces below.</p>
+            </div>
+          </div>
+                    <div class="bento-carousel" id="bentoTrack">
+            <button type="button" class="space-type-card" data-bookcat="coworking" aria-label="Open Co-working category">
+              <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?q=80&w=700&auto=format&fit=crop" alt="" />
+              <span class="stc-count">8 active</span>
+              <span class="stc-body"><span class="stc-txt"><strong>Co-working</strong><small>Hot desks &amp; open plans</small></span><span class="stc-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+            </button>
+            <button type="button" class="space-type-card" data-bookcat="clinic" aria-label="Open Clinic category">
+              <img src="https://images.unsplash.com/photo-1629909615184-74f495363b67?q=80&w=700&auto=format&fit=crop" alt="" />
+              <span class="stc-count">12 active</span>
+              <span class="stc-body"><span class="stc-txt"><strong>Clinic</strong><small>Suites &amp; consultation rooms</small></span><span class="stc-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+            </button>
+            <button type="button" class="space-type-card" data-bookcat="studio" aria-label="Open Studio category">
+              <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?q=80&w=700&auto=format&fit=crop" alt="" />
+              <span class="stc-count">5 active</span>
+              <span class="stc-body"><span class="stc-txt"><strong>Studio Space</strong><small>Shoot, record &amp; create</small></span><span class="stc-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+            </button>
+            <button type="button" class="space-type-card" data-bookcat="warehouse" aria-label="Open Warehouse category">
+              <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?q=80&w=700&auto=format&fit=crop" alt="" />
+              <span class="stc-count">4 active</span>
+              <span class="stc-body"><span class="stc-txt"><strong>Warehouse</strong><small>Storage &amp; fulfilment</small></span><span class="stc-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+            </button>
+            <button type="button" class="space-type-card" data-bookcat="virtual" aria-label="Open Virtual Office category">
+              <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?q=80&w=700&auto=format&fit=crop" alt="" />
+              <span class="stc-count">6 active</span>
+              <span class="stc-body"><span class="stc-txt"><strong>Virtual Office</strong><small>Address, mail &amp; calls</small></span><span class="stc-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+            </button>
+          </div>
+          <div class="bento-dots" id="bentoDots" aria-label="Space type slides"></div>
+        </section>
+
+        <!-- Spaces for the selected type + staggered gallery strip -->
+        <section class="home-sec" id="homeSpaces">
+          <div class="home-sec-head">
+            <div>
+              <h2 class="home-sec-title">Spaces picked for you</h2>
+              <p class="home-sec-sub">Handpicked WorkNest locations — tap any card for plans, passes and booking.</p>
+            </div>
+          </div>
+          <div class="home-filter-row" role="group" aria-label="Filter spaces by type">
+            <button type="button" class="home-filter active" data-homefilter="coworking">Co-working</button>
+            <button type="button" class="home-filter" data-homefilter="clinic">Clinic</button>
+            <button type="button" class="home-filter" data-homefilter="studio">Studio</button>
+            <button type="button" class="home-filter" data-homefilter="warehouse">Warehouse</button>
+            <button type="button" class="home-filter" data-homefilter="virtual">Virtual</button>
+            <button type="button" class="home-filter" data-homefilter="all">All spaces</button>
+          </div>
+          <div class="home-space-list" id="homeSpaceList"></div>
+
+          <div class="gallery-strip" id="galleryStrip" aria-label="Featured spaces gallery">
+            <button type="button" class="g-item" data-space-id="golf-course-road" data-cat="clinic">
+              <img src="https://images.unsplash.com/photo-1629909615184-74f495363b67?q=80&w=700&auto=format&fit=crop" alt="Golf Course Road clinic space" />
+              <span class="g-label">Golf Course Road <span class="star">★ 4.9</span></span>
+            </button>
+            <button type="button" class="g-item" data-space-id="connaught-place" data-cat="coworking">
+              <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?q=80&w=700&auto=format&fit=crop" alt="Connaught Place workspace" />
+              <span class="g-label">Connaught Place <span class="star">★ 4.9</span></span>
+            </button>
+            <button type="button" class="g-item" data-space-id="koramangala-bengaluru" data-cat="studio">
+              <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=700&auto=format&fit=crop" alt="Koramangala studio space" />
+              <span class="g-label">Koramangala <span class="star">★ 4.8</span></span>
+            </button>
+            <button type="button" class="g-item" data-space-id="hitec-city" data-cat="studio">
+              <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?q=80&w=700&auto=format&fit=crop" alt="HITEC City studio space" />
+              <span class="g-label">HITEC City <span class="star">★ 4.7</span></span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Up next (your next confirmed booking, ticket style) -->
+        <section class="home-sec" id="upnext">
+          <div class="home-sec-head home-sec-head-row">
+            <h2 class="home-sec-title">Up next</h2>
+            <button type="button" class="view-cal-link" data-nav="bookings">View Calendar</button>
+          </div>
+          <div id="upNextWrap"></div>
+        </section>
+
+<!-- FAQ -->
+        <section class="section-pad" id="faq">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Frequently Asked Questions</h2>
+              <p class="section-lede">Answers about passes, booking and support at WorkNest.</p>
+            </div>
+          </div>
+          <div class="faq-cats" aria-label="FAQ categories">
+            <button type="button" class="faq-cat active" data-cat="general">General</button>
+            <button type="button" class="faq-cat" data-cat="membership">Membership</button>
+            <button type="button" class="faq-cat" data-cat="booking">Booking</button>
+            <button type="button" class="faq-cat" data-cat="support">Support</button>
+          </div>
+          <div class="faq-list" id="faqList" aria-live="polite"></div>
+          <div class="faq-help">
+            <strong>Still stuck?</strong>
+            <p>Talk to a real human on our support team, 7 AM to 10 PM.</p>
+            <button class="btn btn-amber btn-sm" type="button" data-open-callback>Request a callback</button>
+          </div>
+        </section>
+
+      </section>
+
+            <!-- CATEGORY (individual screen per space type, redesigned) -->
+      <section class="app-view" data-view="category" hidden>
+        <div class="app-view-pad cat-pad">
+          <div class="cat-toprow">
+            <button type="button" class="cat-back-btn2" id="catBack" aria-label="Back to home"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <span class="cat-active-pill2" id="catActivePill">5 locations</span>
+          </div>
+          <span class="cat-eyebrow">Workspace category</span>
+          <h1 class="cat-title" id="catTitle">Co-working</h1>
+          <p class="cat-sub" id="catSub">Desks, cabins &amp; suites for teams of every size.</p>
+          <div class="cat-stats" id="catStats"></div>
+
+          <div class="cat-source-note" id="catSourceNote" hidden>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.6" stroke="currentColor" stroke-width="1.8"/></svg>
+            <span>You picked <strong id="catSourceName"></strong> — choose a workspace type to see locations and sizes.</span>
+          </div>
+
+          <div class="cat-seg-row" role="group" aria-label="Switch category">
+            <button type="button" class="cat-switch active" data-catswitch="coworking">Co-working</button>
+            <button type="button" class="cat-switch" data-catswitch="clinic">Clinic</button>
+            <button type="button" class="cat-switch" data-catswitch="studio">Studio</button>
+            <button type="button" class="cat-switch" data-catswitch="warehouse">Warehouse</button>
+            <button type="button" class="cat-switch" data-catswitch="virtual">Virtual</button>
+          </div>
+
+          <h2 class="cat-h2">What do you need?</h2>
+          <p class="section-intro">Sub-types offered in this category — filter to compare, then pick one to see locations and sizes.</p>
+          <div class="chip-row" id="catSubFilter" role="group" aria-label="Filter by sub-type"></div>
+          <div class="subtype-carousel" id="catSubtypeGrid"></div>
+
+          <h2 class="cat-h2">Good to know</h2>
+          <ul class="cat-feats" id="catFeats"></ul>
+
+          <div class="cat-cta-row">
+            <button type="button" class="btn btn-amber" id="catSearchBtn">Search with options</button>
+            <button type="button" class="btn btn-ghost cat-tour2" data-open-callback>Book a tour</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SUBTYPE OPTIONS (choose a location and a size before the detail page) -->
+      <section class="app-view" data-view="options" hidden>
+        <div class="app-view-pad options-pad">
+          <div class="cat-toprow">
+            <button type="button" class="cat-back-btn2" id="optionsBack" aria-label="Back to workspace types">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <span class="cat-active-pill2" id="optionsCatPill">Co-working</span>
+          </div>
+          <span class="cat-eyebrow">Choose location &amp; size</span>
+          <h1 class="cat-title" id="optionsTitle">Conference Room</h1>
+          <p class="cat-sub" id="optionsSub"></p>
+          <div class="cat-stats options-stats" id="optionsStats"></div>
+          <p class="options-lede" id="optionsLede"></p>
+          <div class="options-list" id="optionsList"></div>
+          <p class="options-note">Choose a size to open the full space detail. Every option includes Wi-Fi, furniture and member support.</p>
+        </div>
+      </section>
+
+<!-- DETAIL (individual space screen: About / Gallery / Equipment / Reviews / Location) -->
+      <section class="app-view" data-view="detail" hidden>
+        <div class="app-view-pad detail-pad">
+                    <div class="detail-hero2">
+            <img id="dHeroImg" src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1200&auto=format&fit=crop" alt="Workspace photo" />
+            <button type="button" class="hero-circle-btn hero-back" id="detailBack" aria-label="Back to spaces"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button type="button" class="hero-circle-btn hero-share" id="dShare" aria-label="Share this space"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="18" cy="5" r="3" stroke="currentColor" stroke-width="1.8"/><circle cx="6" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="19" r="3" stroke="currentColor" stroke-width="1.8"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" stroke="currentColor" stroke-width="1.8"/></svg></button>
+            <span class="dhero-pill-rate" id="dHeroRate"></span>
+            <span class="dhero-pill-tag" id="dHeroTag"></span>
+          </div>
+
+          <div class="detail-eyebrow-row">
+            <span class="detail-cat-pill" id="dHeroCat">Coworking</span>
+            <span class="verified-pill">Verified space</span>
+          </div>
+          <h1 class="detail-name" id="dName"></h1>
+          <div class="detail-meta">
+            <span class="rating"><span class="star">★</span> <span id="dRate"></span></span>
+            <span id="dReviews"></span>
+            <span id="dArea"></span>
+          </div>
+          <p class="tag-row" id="dTags"></p>
+
+          <nav class="detail-tabs" id="detailTabs" aria-label="Space details sections">
+            <button type="button" class="detail-tab active" data-detailtab="about"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5M12 8h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>About</span></button>
+            <button type="button" class="detail-tab" data-detailtab="gallery"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="10" r="1.8" stroke="currentColor" stroke-width="1.6"/><path d="m4 18 5-5 3 3 4-4 4 4" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Gallery</span></button>
+            <button type="button" class="detail-tab" data-detailtab="equipment"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8h9M17 8h3M4 16h3M11 16h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="15" cy="8" r="2.2" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="16" r="2.2" stroke="currentColor" stroke-width="1.8"/></svg><span>Equipment</span></button>
+            <button type="button" class="detail-tab" data-detailtab="reviews"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.9l-5.4 2.8 1.1-6.1L3.2 9.4l6.1-.8L12 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>Reviews</span></button>
+            <button type="button" class="detail-tab" data-detailtab="location"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.6" stroke="currentColor" stroke-width="1.8"/></svg><span>Location</span></button>
+          </nav>
+
+<div data-detailpanel="about">
+            <div class="detail-panelcard">
+              <h2 class="dp-title">About this space</h2>
+              <p class="intro-desc" id="dDesc"></p>
+              <p class="intro-desc" id="dDesc2"></p>
+              <ul class="quick-facts" id="dQuickFacts"></ul>
+            </div>
+
+            <div class="detail-panelcard">
+              <h2 class="dp-title">Quick specs</h2>
+              <dl class="specs-list" id="dSpecs"></dl>
+            </div>
+
+            <div class="detail-panelcard">
+              <h2 class="dp-title">All the comfort you need to focus</h2>
+              <ul class="amenity-chips" id="dAmenities"></ul>
+            </div>
+
+            <div class="search-context" id="dSearchContext" hidden>
+              <strong>Your search</strong><span id="dSearchContextText"></span>
+              <button type="button" class="sc-change" id="dChangeSearch">Change search</button>
+            </div>
+
+          </div>
+
+          <!-- GALLERY -->
+          <div data-detailpanel="gallery" hidden>
+            <div class="search-input-wrap">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.8-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <input type="search" id="galSearch" placeholder="Search photos by caption…" aria-label="Search photos" />
+            </div>
+            <div class="chip-row" role="group" aria-label="Filter photos">
+              <button type="button" class="mini-chip active" data-galfilter="All">All</button>
+              <button type="button" class="mini-chip" data-galfilter="Interior">Interior</button>
+              <button type="button" class="mini-chip" data-galfilter="Workspace">Workspace</button>
+              <button type="button" class="mini-chip" data-galfilter="Lounge">Lounge</button>
+              <button type="button" class="mini-chip" data-galfilter="Exterior">Exterior</button>
+            </div>
+            <div class="gal-grid" id="galGrid"></div>
+            <p class="gal-empty" id="galEmpty" hidden>No photos match your search.</p>
+          </div>
+
+          <!-- EQUIPMENT -->
+          <div data-detailpanel="equipment" hidden>
+            <div class="search-input-wrap">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.8-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <input type="search" id="eqSearch" placeholder="Search equipment by name or ID…" aria-label="Search equipment" />
+            </div>
+            <div class="chip-row" id="eqChips" role="group" aria-label="Filter equipment"></div>
+            <p class="eq-note" id="eqIntro"></p>
+            <div class="eq-list" id="eqList"></div>
+            <p class="gal-empty" id="eqEmpty" hidden>No equipment matches your search.</p>
+            <p class="eq-note">Reserved equipment is confirmed by the front desk before your start date.</p>
+          </div>
+
+          <!-- REVIEWS -->
+          <div data-detailpanel="reviews" hidden>
+            <div class="rev-summary">
+              <strong class="rev-big" id="revBig">4.8</strong>
+              <div class="rev-stars" id="revStars" aria-hidden="true">★★★★★</div>
+              <p id="revCount">127 reviews</p>
+              <div class="dist-list" id="revDist"></div>
+            </div>
+            <div class="chip-row rev-filters" role="group" aria-label="Sort reviews">
+              <button type="button" class="mini-chip active" data-revfilter="recent">Most recent</button>
+              <button type="button" class="mini-chip" data-revfilter="highest">Highest rated</button>
+              <button type="button" class="mini-chip" data-revfilter="photos">With photos</button>
+            </div>
+            <div id="revList"></div>
+            <button type="button" class="rev-writebtn" id="writeReviewBtn">Write a review</button>
+            <div class="rev-form" id="reviewFormWrap" hidden>
+              <label>Your name<input id="revName" type="text" placeholder="e.g. Ananya S." autocomplete="name" /></label>
+              <label>Rating
+                <select id="revStarsSel"><option value="5">5 — Excellent</option><option value="4">4 — Good</option><option value="3">3 — Average</option><option value="2">2 — Poor</option><option value="1">1 — Bad</option></select>
+              </label>
+              <label>Your review<textarea id="revText" rows="3" maxlength="600" placeholder="What was this space like?"></textarea></label>
+              <span class="rev-char" id="revChar">0 / 600</span>
+              <p class="rev-form-note">Your review will appear on this space for other members.</p>
+              <p class="form-error" id="revError" role="alert"></p>
+              <button type="button" class="btn btn-amber btn-full" id="revSubmit">Post review</button>
+            </div>
+          </div>
+
+          <!-- LOCATION -->
+          <div data-detailpanel="location" hidden>
+            <div class="detail-panelcard">
+              <h2 class="dp-title">Location and address</h2>
+              <div class="address-chip loc-address-chip">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.6" stroke="currentColor" stroke-width="1.8"/></svg>
+                <span><strong id="dAddrName"></strong><small id="dAddrSub"></small></span>
+              </div>
+            </div>
+            <aside class="map-panel detail-map" aria-label="Space location map">
+              <iframe id="dMapFrame" title="Map of this space" loading="lazy"></iframe>
+              <div class="map-bar">
+                <div><strong id="dMapTitle"></strong><small id="dAddrSub2"></small></div>
+                <a class="btn btn-teal btn-sm" id="dDirections" href="https://www.google.com/maps/search/?api=1&amp;query=28.45,77.028" target="_blank" rel="noopener">Directions</a>
+              </div>
+            </aside>
+            <div class="detail-panelcard">
+              <h2 class="dp-title">Getting there</h2>
+              <div id="locRows"></div>
+              <div class="access-note">
+                <strong>Access</strong>
+                <p>Show your booking reference at reception on your start date. Standard access follows the working hours in Quick specs.</p>
+              </div>
+            </div>
+            <div class="detail-panelcard">
+              <h2 class="dp-title">Nearest WorkNest spaces</h2>
+              <div id="locNearby"></div>
+            </div>
+          </div>
+
+
+        </div>
+      </section>
+
+                  <!-- BOOKING (review & pay flow, redesigned) -->
+      <section class="app-view" data-view="booking" hidden>
+        <div class="app-view-pad booking-pad">
+          <button type="button" class="app-back" id="bookingBack"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to space</button>
+          <h1 class="booking-title">Review &amp; book</h1>
+          <p class="app-page-sub">Check your configuration, add equipment &amp; services, then pay</p>
+
+
+          <div class="b-summary" id="bSummaryCard">
+            <img id="bSummaryImg" src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=400&auto=format&fit=crop" alt="" />
+            <span class="b-summary-txt">
+              <strong id="bSummaryName">Space</strong>
+              <span id="bSummaryMeta"></span>
+              <span id="bSummaryPrice" class="b-summary-price"></span>
+            </span>
+          </div>
+
+          <div class="cfg-head" id="cfgHead">
+            <h2 class="cat-h2 cfg-h2">Configuration</h2>
+            <button type="button" class="cfg-change" id="cfgChangeBtn">Change selections</button>
+          </div>
+          <div class="cfg-list">
+            <button type="button" class="cfg-row" id="cfgTypeRow">
+              <span class="cfg-ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5V8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 8l9 5 9-5M12 13v8" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+              <span class="cfg-txt"><small>Space type</small><strong id="cfgTypeVal">—</strong></span>
+              <span class="cfg-state" id="cfgTypeState">›</span>
+            </button>
+            <button type="button" class="cfg-row" id="cfgSizeRow">
+              <span class="cfg-ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18M8 5v14" stroke="currentColor" stroke-width="1.6"/></svg></span>
+              <span class="cfg-txt"><small>Workspace size</small><strong id="cfgSizeVal">—</strong></span>
+              <span class="cfg-state" id="cfgSizeState">›</span>
+            </button>
+            <button type="button" class="cfg-row" id="cfgDateRow">
+              <span class="cfg-ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+              <span class="cfg-txt"><small>Start date</small><strong id="cfgDateVal">Not selected</strong></span>
+              <span class="cfg-state" id="cfgDateState">›</span>
+            </button>
+            <button type="button" class="cfg-row" id="cfgTimeRow">
+              <span class="cfg-ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="cfg-txt"><small>Start time</small><strong id="cfgTimeVal">9:00 AM</strong></span>
+              <span class="cfg-state" id="cfgTimeState">›</span>
+            </button>
+            <button type="button" class="cfg-row" id="cfgPassRow">
+              <span class="cfg-ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1.5a2.5 2.5 0 0 0 0 5V16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1.5a2.5 2.5 0 0 0 0-5V8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14.5 6v12" stroke="currentColor" stroke-width="1.8" stroke-dasharray="2.5 2.5" stroke-linecap="round"/></svg></span>
+              <span class="cfg-txt"><small>Pass</small><strong id="cfgPassVal">Monthly Pass</strong></span>
+              <span class="cfg-state" id="cfgPassState">›</span>
+            </button>
+            <button type="button" class="cfg-row" id="cfgDurRow">
+              <span class="cfg-ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12a7 7 0 1 1 2 4.9M5 12V6m0 6h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8v4l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="cfg-txt"><small>Duration</small><strong id="cfgDurVal">1 month</strong></span>
+              <span class="cfg-state" id="cfgDurState">›</span>
+            </button>
+          </div>
+
+          <div class="cfg-confirm" id="cfgConfirmCard">
+            <span class="cfg-confirm-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div class="cfg-confirm-txt">
+              <strong>Confirm workspace &amp; duration</strong>
+              <span>Check the details above, then unlock add-ons and billing.</span>
+            </div>
+            <button type="button" class="btn btn-darkpine btn-full cfg-confirm-btn" id="cfgConfirmBtn">Confirm &amp; continue</button>
+          </div>
+
+          <div id="bookingStep2" hidden>
+            <div class="cfg-head addons-head">
+              <h2 class="cat-h2 cfg-h2" id="addonsTitle">Add-ons &amp; equipment</h2>
+              <span class="addon-step-pill">Confirmed</span>
+            </div>
+            <p class="section-intro addons-intro">Extras for your stay — meeting-room hours, parking, coffee, printing and equipment for this workspace.</p>
+            <div class="addon-group-list" id="dAddons"></div>
+
+                    <div hidden aria-hidden="true">
+              <span id="bkSpaceType"></span>
+              <div id="dPasses"></div>
+              <p id="bkPassNote"></p>
+              <div class="bk-form-grid hidden-fields">
+                <label class="bk-pick"><span>Start date</span><input type="date" id="dDate" /></label>
+                <label class="bk-pick"><span>Time</span><select id="dTime"></select></label>
+                <label class="bk-pick bk-field-full"><span>Duration</span>
+                  <select id="dDuration">
+                    <option value="1">1 month</option>
+                    <option value="3">3 months</option>
+                    <option value="6">6 months</option>
+                    <option value="12">12 months</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+          <div class="coupon-row">
+            <span class="coupon-ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1.5a2.5 2.5 0 0 0 0 5V16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1.5a2.5 2.5 0 0 0 0-5V8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="15" cy="12" r="1.6" stroke="currentColor" stroke-width="1.6"/></svg></span>
+            <input id="couponInput" type="text" placeholder="Enter coupon code (try WORKNEST10)" aria-label="Coupon code" />
+            <button type="button" class="coupon-apply" id="couponApply">Apply</button>
+          </div>
+          <div class="coupon-applied" id="couponApplied" hidden>
+            <span id="couponAppliedText">WORKNEST10 applied — 10% off</span>
+            <button type="button" id="couponRemove" aria-label="Remove coupon">✕</button>
+          </div>
+          <p class="form-error" id="couponError" role="alert"></p>
+
+          <label class="wallet-row">
+            <span class="wallet-txt"><strong>Deduct from wallet</strong><small>Available: ₹1,000.00</small></span>
+            <input type="checkbox" id="walletToggle" role="switch" aria-label="Deduct from wallet" />
+            <span class="wallet-switch" aria-hidden="true"></span>
+          </label>
+
+          <div class="bill-card" id="billCard">
+            <h3>Billing summary</h3>
+            <div class="bill-sec-label">Core</div>
+            <div class="bill-row"><span>Workspace</span><strong id="billAmount">₹0</strong></div>
+            <div id="billAddonLines"></div>
+            <div class="bill-row"><span>Service fee</span><strong id="billFee">₹500</strong></div>
+            <div class="bill-row bill-discount" id="billDiscountRow" hidden><span>Coupon discount</span><strong id="billDiscount">−₹0</strong></div>
+            <div class="bill-sec-label">Taxes</div>
+            <div class="bill-row"><span>GST (18%)</span><strong id="billGst">₹0</strong></div>
+            <div class="bill-row bill-wallet" id="billWalletRow" hidden><span>Wallet deduction</span><strong id="billWallet">−₹0</strong></div>
+            <div class="bill-row bill-total"><span>Total payable</span><strong id="billTotal">₹0</strong></div>
+            <p class="bill-addons-list" id="dTotalNote"></p>
+          </div>
+
+          <label class="bk-agree bk-agree-light"><input type="checkbox" id="dAgree" /> <span>I agree to the booking terms and confirm the space, pass and duration above.</span></label>
+          <div class="app-pay-error" id="dPayError" hidden></div>
+          </div>
+        </div>
+      </section>
+
+<!-- BILLING & INVOICE -->
+      <section class="app-view" data-view="invoice" hidden>
+        <div class="app-view-pad">
+          <button type="button" class="app-back" id="invoiceBack"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</button>
+          <h1 class="booking-title">Billing &amp; Invoice</h1>
+
+          <div class="inv-card">
+            <h2>Invoice</h2>
+            <p class="inv-no" id="invNo">#INV-2026-0000</p>
+            <p class="inv-meta">Issued: <span id="invIssued">—</span></p>
+            <p class="inv-meta">Status: <span class="inv-paid" id="invPaid">Paid</span></p>
+            <hr class="inv-hr" />
+            <p class="inv-label">From</p>
+            <strong class="inv-strong">WorkNest</strong>
+            <p class="inv-sub" id="invFrom">—</p>
+            <p class="inv-label">Bill to</p>
+            <strong class="inv-strong" id="invBillName">Member</strong>
+            <p class="inv-sub" id="invBillSub">Client ID: —</p>
+          </div>
+
+          <div class="inv-card">
+            <h2>Booking summary</h2>
+            <div class="inv-sum-row">
+              <span class="cfg-ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M15 9h4a2 2 0 0 1 2 2v10M2 21h20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="cfg-txt"><small>Workspace</small><strong id="invSpace">—</strong></span>
+            </div>
+            <div class="inv-sum-row">
+              <span class="cfg-ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5V8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 8l9 5 9-5M12 13v8" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+              <span class="cfg-txt"><small>Space type</small><strong id="invType">—</strong></span>
+            </div>
+            <div class="inv-sum-row">
+              <span class="cfg-ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+              <span class="cfg-txt"><small>Duration</small><strong id="invDuration">—</strong></span>
+            </div>
+          </div>
+
+          <div class="bill-card inv-break">
+            <h3>Financial breakdown</h3>
+            <div id="invLines"></div>
+            <div class="bill-row bill-total inv-total-row"><span>Total payable</span><strong id="invTotal">₹0</strong></div>
+            <p class="inv-gross" id="invGross" hidden></p>
+          </div>
+
+          <button type="button" class="btn btn-ghost inv-share" id="invShare">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="18" cy="5" r="3" stroke="currentColor" stroke-width="1.8"/><circle cx="6" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="19" r="3" stroke="currentColor" stroke-width="1.8"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" stroke="currentColor" stroke-width="1.8"/></svg>
+            Share
+          </button>
+          <button type="button" class="btn btn-amber btn-full" id="invDownload">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Download invoice (PDF)
+          </button>
+        </div>
+      </section>
+
+      <!-- BOOKING DETAILS (own screen) -->
+      <section class="app-view" data-view="booking-detail" hidden>
+        <div class="app-view-pad">
+          <button type="button" class="app-back" id="bkDetailBack"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</button>
+          <h1 class="booking-title">Booking details</h1>
+          <p class="app-page-sub" id="bkDRef"></p>
+          <div class="bk-detail-status"><span class="app-status-chip confirmed" id="bkDStatus">Confirmed</span></div>
+
+          <div class="bk-detail-card">
+            <dl class="confirm-rows" id="bkDRows"></dl>
+          </div>
+
+          <div class="bk-detail-actions">
+            <a class="btn btn-teal btn-full" id="bkDLocation" href="https://www.google.com/maps/search/?api=1&amp;query=28.45,77.028" target="_blank" rel="noopener">View location</a>
+            <button type="button" class="btn btn-amber btn-full" id="bkDViewSpace">View space</button>
+            <button type="button" class="btn btn-ghost btn-full bk-d-invoice" id="bkDInvoice">Billing &amp; invoice</button>
+            <button type="button" class="bk-d-cancel-link" id="bkDCancel">Cancel booking</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONFIRMATION -->
+      <section class="app-view" data-view="confirm" hidden>
+        <div class="app-view-pad">
+          <div class="confirm2">
+            <span class="confirm2-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5 9.5 18 20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="confirm-ok-pill"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Payment successful</span>
+            <h1>Booking confirmed</h1>
+            <p class="confirm2-sub">Your workspace is booked. Show your booking ref at the front desk when you arrive</p>
+
+            <div class="cf-ticket">
+              <div class="cs-imgwrap cf-imgwrap">
+                <img id="cSpaceImg" src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=900&auto=format&fit=crop" alt="" />
+                <span class="cs-pill" id="cCatPill">Workspace</span>
+                <span class="cf-status"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Confirmed</span>
+              </div>
+              <div class="cs-body">
+                <div class="cs-titlerow">
+                  <strong id="cSpaceName">Space</strong>
+                  <span class="hsc-rate" id="cSpaceRate"></span>
+                </div>
+                <p class="cs-loc"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.6" stroke="currentColor" stroke-width="1.8"/></svg><span id="cSpaceArea"></span></p>
+
+                <div class="cs-tiles">
+                  <span class="cs-tile"><small id="cMetaTypeLabel">Space type</small><strong id="cMetaType">—</strong></span>
+                  <span class="cs-tile"><small>Workspace size</small><strong id="cMetaSize">—</strong></span>
+                </div>
+
+                <div class="cf-perf" aria-hidden="true"></div>
+
+                <div class="cf-meta-grid">
+                  <span class="cf-meta"><small>Date</small><strong id="cDateText">—</strong></span>
+                  <span class="cf-meta"><small>Start time</small><strong id="cTimeText">—</strong></span>
+                  <span class="cf-meta"><small>Pass</small><strong id="cMetaPass">—</strong></span>
+                  <span class="cf-meta"><small>Duration</small><strong id="cMetaDuration">—</strong></span>
+                </div>
+
+                <div class="cf-refrow">
+                  <span><small>Booking ref</small><strong id="cRef">—</strong></span>
+                  <button type="button" class="cf-copy" id="cCopyRef" aria-label="Copy booking reference"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+                </div>
+              </div>
+            </div>
+
+            <div class="cf-card cf-addons" id="cAddonsWrap" hidden>
+              <div class="cf-sec-head"><h3>Add-ons in this booking</h3></div>
+              <div class="cf-chiprow" id="cAddonsList"></div>
+            </div>
+
+            <div class="cf-card cf-paycard">
+              <div class="cf-sec-head"><h3>Payment summary</h3></div>
+              <dl class="confirm-rows" id="cRows"></dl>
+            </div>
+
+            <div class="cf-card cf-next">
+              <div class="cf-sec-head"><h3>What happens next</h3></div>
+              <ol class="cf-steps">
+                <li><span>1</span><p><strong>Save your booking ref</strong><small>You will need the ref on your ticket when you arrive</small></p></li>
+                <li><span>2</span><p><strong>Arrive 15 minutes early</strong><small>Show your booking ref at the front desk when you arrive.</small></p></li>
+                <li><span>3</span><p><strong>Your workspace will be ready</strong><small>Add-ons and equipment are set up before your start time.</small></p></li>
+              </ol>
+            </div>
+
+            <div class="confirm-actions">
+              <button type="button" class="btn btn-darkpine btn-full" id="cViewBookings">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21V3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8h6M9 12h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                View booking details
+              </button>
+              <div class="cf-actions-row">
+                <button type="button" class="btn btn-cf-ghost btn-full" id="cInvoiceBtn">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1.5a2.5 2.5 0 0 0 0 5V16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1.5a2.5 2.5 0 0 0 0-5V8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14.5 6v12" stroke="currentColor" stroke-width="1.8" stroke-dasharray="2.5 2.5" stroke-linecap="round"/></svg>
+                  Billing &amp; invoice
+                </button>
+                <button type="button" class="btn btn-cf-ghost btn-full" id="cHomeBtn">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v10h14V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Go to home
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+<!-- BOOKINGS -->
+      <section class="app-view" data-view="bookings" hidden>
+        <div class="app-view-pad">
+          <h1 class="app-page-title">My Bookings</h1>
+          <p class="app-page-sub" id="bookingsSub">Your confirmed bookings, saved on this device</p>
+          <div class="chip-row bk-filter-row" id="bookingsFilters" role="group" aria-label="Filter bookings">
+            <button type="button" class="mini-chip active" data-bkfilter="all">All</button>
+            <button type="button" class="mini-chip" data-bkfilter="upcoming">Upcoming</button>
+            <button type="button" class="mini-chip" data-bkfilter="past">Past</button>
+            <button type="button" class="mini-chip" data-bkfilter="cancelled">Cancelled</button>
+          </div>
+          <div id="appBookingsList"></div>
+          <div class="app-empty" id="appBookingsEmpty" hidden>
+            <span class="app-empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <h2 class="app-empty-title" id="appBookingsEmptyTitle">No bookings yet</h2>
+            <p id="appBookingsEmptyText">When you book a workspace, it will appear here with its date, time and location.</p>
+            <button type="button" class="btn btn-amber" data-nav="home">Browse spaces</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- NEARBY MAP -->
+      <section class="app-view" data-view="nearby" hidden>
+        <div class="app-view-pad">
+          <h1 class="app-page-title">Nearby spaces</h1>
+          <p class="app-page-sub" id="nearbySub">Nearest first from New Delhi — tap a price pin to preview a workspace</p>
+          <div class="map-filter-row" id="mapFilterRow" role="group" aria-label="Filter map spaces by type">
+            <button type="button" class="map-chip active" data-mapfilter="all">All spaces</button>
+            <button type="button" class="map-chip" data-mapfilter="coworking">Co-working</button>
+            <button type="button" class="map-chip" data-mapfilter="clinic">Clinic</button>
+            <button type="button" class="map-chip" data-mapfilter="studio">Studio</button>
+            <button type="button" class="map-chip" data-mapfilter="warehouse">Warehouse</button>
+            <button type="button" class="map-chip" data-mapfilter="virtual">Virtual</button>
+          </div>
+          <div class="nearby-map-wrap">
+            <div id="nearbyMap" class="nearby-map" aria-label="Map of WorkNest spaces"></div>
+            <button type="button" class="map-recenter" id="mapRecenter" aria-label="Centre map on your city"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M16 21h3a2 2 0 0 0 2-2v-3M8 21H5a2 2 0 0 1-2-2v-3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>
+            <p class="map-fallback" id="mapFallback" hidden>The interactive map is unavailable right now — tap any space below to open it.</p>
+          </div>
+          <div class="map-list-head"><h2>Spaces around you</h2><span id="mapCount"></span></div>
+          <div class="map-card-row" id="nearbyList"></div>
+        </div>
+      </section>
+
+      <!-- PROFILE -->
+      <section class="app-view" data-view="profile" hidden>
+        <div class="app-view-pad">
+          <div id="appGuest" class="login-card">
+            <span class="login-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 20.5c.8-3.6 3.8-5.5 7.5-5.5s6.7 1.9 7.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <h1 class="app-page-title app-page-title-sm">Log in to WorkNest</h1>
+            <p class="app-page-sub">Log in to see your bookings and profile</p>
+            <form id="appLoginForm" class="app-login" novalidate>
+              <label>Full name<input id="appLoginName" type="text" placeholder="e.g. Ananya Sharma" autocomplete="name" /></label>
+              <label>Email<input id="appLoginEmail" type="email" placeholder="you@example.com" autocomplete="email" /></label>
+              <label>Phone<input id="appLoginPhone" type="tel" placeholder="10-digit mobile number" autocomplete="tel" inputmode="numeric" /></label>
+              <p class="form-error" id="appLoginError" role="alert"></p>
+              <button class="btn btn-amber btn-full" type="submit">Log in / Create account</button>
+            </form>
+            <p class="login-note">Demo login. Your details stay in this browser only.</p>
+          </div>
+          <div id="appProfileMain" hidden>
+            <div class="profile-card">
+              <span class="profile-avatar" id="appUserAvatar">W</span>
+              <div class="profile-id">
+                <h1 id="appUserName">WorkNest Member</h1>
+                <p id="appUserEmail"></p>
+                <p id="appUserPhone"></p>
+                <small id="appUserSince"></small>
+              </div>
+            </div>
+            <div class="app-stats">
+              <div><strong id="appStatBookings">0</strong><small>Bookings</small></div>
+              <div><strong id="appStatSpent">₹0</strong><small>Total spent</small></div>
+            </div>
+            <button type="button" class="btn btn-ghost app-logout" data-open-callback>Get a Callback</button>
+            <button type="button" class="btn btn-ghost app-logout" id="appLogoutBtn">Log out</button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <div class="booking-bar">
+      <span><small>Total payable</small><strong id="barTotal">₹0</strong></span>
+      <button type="button" class="btn btn-darkpine" id="dBookBtn" disabled>Review &amp; Pay</button>
+    </div>
+    <div class="detail-bookbar">
+            <span><small id="bookBarLabel">Starting at</small><strong id="bookBarPrice">₹390/day</strong></span>
+            <button type="button" id="bookBarBtn">Book now</button>
+          </div>
+
+        <nav class="app-tabbar home-tabbar" aria-label="App">
+      <span class="tab-bubble" id="tabBubble" aria-hidden="true"></span>
+      <button type="button" class="app-tab active" data-nav="home"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v10h14V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Home</button>
+      <button type="button" class="app-tab" data-nav="bookings"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Bookings</button>
+      <button type="button" class="app-tab app-tab-center" id="bookSpaceBtn" aria-label="Book a space">
+        <span class="tab-center-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+        <span>Book</span>
+      </button>
+      <button type="button" class="app-tab" id="nearbyBtn"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.6" stroke="currentColor" stroke-width="1.8"/></svg>Nearby</button>
+      <button type="button" class="app-tab" data-nav="profile"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 20.5c.8-3.6 3.8-5.5 7.5-5.5s6.7 1.9 7.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Profile</button>
+    </nav>
+
+  </div>
+  </div>
+
+  <!-- Search modal -->
+  <div class="modal-backdrop" id="searchModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="searchTitle">
+      <button class="modal-close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <h3 id="searchTitle">Find your space</h3>
+      <p class="modal-sub">Pick a space type, destination and pass — we’ll open the matching WorkNest.</p>
+      <div class="search-tabs" role="tablist" aria-label="Space type">
+        <button type="button" class="search-tab active" data-tab="coworking" role="tab" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v10h14V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Coworking Space</button>
+        <button type="button" class="search-tab" data-tab="clinic" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Clinic Spaces</button>
+        <button type="button" class="search-tab" data-tab="studio" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="13.5" r="3.5" stroke="currentColor" stroke-width="1.8"/><path d="M8 7l1.5-3h5L16 7" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Studio Spaces</button>
+        <button type="button" class="search-tab" data-tab="virtual" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z" stroke="currentColor" stroke-width="1.6"/></svg>Virtual Space</button>
+        <button type="button" class="search-tab" data-tab="warehouse" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5V8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 8l9 5 9-5M12 13v8" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Warehouse Space</button>
+      </div>
+      <form class="search-form" id="searchForm">
+        <label class="field">
+          <span>Space</span>
+          <span class="select-wrap">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h3a2 2 0 0 1 2 2v10M2 21h20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h2M8 11h2M8 15h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <select id="spaceType">
+              <option>Private Cabin</option><option>Dedicated Desk</option><option>Hot Desk</option><option>Meeting Room</option><option>Team Suite</option>
+            </select>
+          </span>
+        </label>
+        <label class="field">
+          <span>Destination</span>
+          <span class="select-wrap">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.6" stroke="currentColor" stroke-width="1.8"/></svg>
+            <select id="destination">
+              <option>Delhi, New Delhi</option><option>Gurugram, Haryana</option><option>Hyderabad, Telangana</option><option>Bengaluru, Karnataka</option><option>Mumbai, Maharashtra</option><option>Pune, Maharashtra</option>
+            </select>
+          </span>
+        </label>
+        <label class="field">
+          <span>Pass</span>
+          <span class="select-wrap">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1.5a2.5 2.5 0 0 0 0 5V16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1.5a2.5 2.5 0 0 0 0-5V8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14.5 6v12" stroke="currentColor" stroke-width="1.8" stroke-dasharray="2.5 2.5" stroke-linecap="round"/></svg>
+            <select id="passType">
+              <option>Day Pass</option><option>Weekly Pass</option><option>Monthly Pass</option><option>Quarterly Pass</option><option>Hourly Pass</option>
+            </select>
+          </span>
+        </label>
+        <button class="btn btn-amber search-btn" type="submit"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.8-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Search</button>
+      </form>
+      <p class="search-note" id="searchNote">Popular right now: <button type="button" data-city="Gurugram">Gurugram</button>, <button type="button" data-city="Delhi">Connaught Place</button>, <button type="button" data-city="Hyderabad">HITEC City</button></p>
+    </div>
+  </div>
+
+  <!-- Gallery lightbox -->
+  <div class="modal-backdrop lightbox-backdrop" id="galleryLightbox" hidden>
+    <div class="lightbox-panel" role="dialog" aria-modal="true" aria-label="Photo gallery">
+      <div class="lb-head">
+        <h3>Gallery</h3>
+        <button class="lb-close" type="button" data-close aria-label="Close gallery"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="lb-stage">
+        <img id="lbImg" src="" alt="Space photo" />
+        <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="lb-meta"><span id="lbCaption"></span><span id="lbCounter"></span></div>
+      <div class="lb-thumbs" id="lbThumbs"></div>
+    </div>
+  </div>
+
+  <!-- Add-on variant sheet -->
+  <div class="modal-backdrop" id="addonSheet" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="addonSheetTitle">
+      <button class="modal-close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <h3 id="addonSheetTitle">Add-on</h3>
+      <p class="modal-sub" id="addonSheetSub">Select an option for your booking</p>
+      <div class="addon-opt-list" id="addonSheetOptions"></div>
+      <div class="addon-estimate" id="addonSheetEstimate" hidden>
+        <span>Estimated total<small id="addonSheetEstimateNote"></small></span>
+        <strong id="addonSheetEstimateVal">₹0</strong>
+      </div>
+      <button type="button" class="btn btn-darkpine btn-full" id="addonSheetConfirm">Confirm selection</button>
+    </div>
+  </div>
+
+  <!-- Move-in date & time sheet -->
+  <div class="modal-backdrop" id="dateTimeSheet" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="dtTitle">
+      <button class="modal-close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <h3 id="dtTitle">Move-in date</h3>
+      <p class="modal-sub">Select date and time for your booking</p>
+      <div class="dt-dates" id="dtDates"></div>
+      <p class="dt-label">Select time of day</p>
+      <div class="dt-segments" id="dtSegments">
+        <button type="button" class="dt-seg" data-seg="morning"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 18h16M6 18a6 6 0 0 1 12 0M12 6V4M5.6 9.6 4.2 8.2M18.4 9.6l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><strong>Morning</strong><small>08:00 – 11:45</small></button>
+        <button type="button" class="dt-seg active" data-seg="afternoon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><strong>Afternoon</strong><small>12:00 – 17:45</small></button>
+        <button type="button" class="dt-seg" data-seg="evening"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 13.5A8 8 0 1 1 10.5 4a6.5 6.5 0 0 0 9.5 9.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><strong>Evening</strong><small>18:00 – 23:45</small></button>
+      </div>
+      <p class="dt-label">Start time</p>
+      <div class="dt-times" id="dtTimes"></div>
+      <button type="button" class="btn btn-darkpine btn-full" id="dtConfirm">Confirm selection</button>
+    </div>
+  </div>
+
+  <!-- Booking configuration option sheet -->
+  <div class="modal-backdrop" id="configSheet" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="configSheetTitle">
+      <button class="modal-close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <h3 id="configSheetTitle">Space type</h3>
+      <p class="modal-sub" id="configSheetSub">Choose what you need at this location.</p>
+      <div class="cfg-sheet-list" id="configSheetList"></div>
+    </div>
+  </div>
+
+  <!-- Cancel booking confirmation -->
+  <div class="modal-backdrop" id="cancelBookingModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cancelBkTitle">
+      <button class="modal-close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <span class="cancel-bk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 8v5M12 16h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M10.3 3.8 2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.8a2 2 0 0 0-3.4 0Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+      <h3 id="cancelBkTitle">Cancel this booking?</h3>
+      <p class="modal-sub" id="cancelBkSub">This frees your slot for someone else. You can rebook any time.</p>
+      <div class="cancel-bk-summary" id="cancelBkSummary"></div>
+      <p class="cancel-bk-note">You can cancel now and free your slot for someone else. Any eligible amount is refunded to your original payment method within 3–5 working days.</p>
+      <div class="cancel-bk-actions">
+        <button type="button" class="btn btn-ghost btn-full" id="cancelKeepBtn">Keep booking</button>
+        <button type="button" class="btn btn-danger btn-full" id="cancelConfirmBtn">Yes, cancel booking</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Callback modal (from the website) -->
+  <div class="modal-backdrop" id="callbackModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="callbackTitle">
+      <button class="modal-close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <div id="callbackFormWrap">
+        <h3 id="callbackTitle">Get a Callback</h3>
+        <p class="modal-sub">Tell us where you would like to work. We usually call back within 30 minutes with options and a tour slot.</p>
+        <form id="callbackForm" novalidate>
+          <label>Full name<input id="cbName" type="text" placeholder="e.g. Ananya Sharma" autocomplete="name" /></label>
+          <label>Phone number<input id="cbPhone" type="tel" placeholder="10-digit mobile number" autocomplete="tel" inputmode="numeric" /></label>
+          <label>I’m interested in
+            <select id="cbInterest"><option>Co-working space</option><option>Private cabin</option><option>Clinic space</option><option>Studio space</option><option>Virtual office</option><option>Warehouse space</option><option>List my place</option></select>
+          </label>
+          <p class="form-error" id="cbError" role="alert"></p>
+          <button class="btn btn-amber btn-full" type="submit">Request callback</button>
+        </form>
+      </div>
+      <div id="callbackSuccess" hidden>
+        <span class="success-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5 9.5 18 20 6.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h3>You are on the list</h3>
+        <p class="modal-sub" id="callbackSuccessText">Thanks, we will call you shortly.</p>
+        <button class="btn btn-teal" type="button" data-close>Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script src="js/app.js?v=45"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+# WorkNest App (Web / PWA)
+
+![WorkNest app home screen](screenshots/app.png)
+
+Sized for **iPhone 17 Pro (402 × 874)**. On desktop/tablet browsers the app is presented inside a device frame (bezel, side buttons, status bar + Dynamic Island) with the screen scrolling inside the frame; on a real phone it runs full-screen with no frame.
+
+The mobile web app for WorkNest. It runs in any modern iOS/Android browser today and can be **installed to the home screen** (Add to Home Screen / Install app) with its own icon, standalone display mode and offline caching via the service worker.
+
+## Run it (recommended: serve the whole Projects folder)
+
+Serving the parent `Projects` folder keeps this app and the `WorkNest` website on the same origin, so logins and bookings (stored in `localStorage`: `worknest_user`, `worknest_bookings`) are shared between the app and the website.
+
+```bash
+cd "/Users/manavtyagi/Documents/Manav Folder/Projects"
+python3 -m http.server 8000
+```
+
+- App: http://localhost:8000/worknest-app/
+- Website: http://localhost:8000/WorkNest/
+
+On a phone on the same network, open the app URL in Safari/Chrome and use **Add to Home Screen** (iOS Safari) or **Install app** (Android Chrome). HTTPS is required for install prompts/service workers in production (localhost counts as secure).
+
+## Features
+
+Redesigned from the [WorkNest website](https://github.com/Manav9495/WorkNest) — same design tokens (Fraunces + Plus Jakarta Sans, pine/teal/amber on cream) and components, adapted to the mobile app shell:
+
+- Home (main screen: original layout inspired by the supplied reference, not a copy of it): Dashboard header with city selector, search and amber bell; pine editorial hero with headline, integrated search pill (opens the search modal) and stats row; soft-tint quick actions (New Booking, My Passes, Invoices, Support); photo bento grid of space types (tap opens that type's individual category screen — hero, stats, spaces, features and search/book-tour actions, with switcher chips for the other types); filterable "Spaces picked for you" horizontal cards with a staggered photo gallery strip; ticket-style Up Next card driven by your next confirmed booking (date box, Navigate/Details, dots; empty state when you have none); then a native-style Help & support FAQ list (app patterns only — no website footer, testimonials or marketing sections). Search (space type tabs + destination + pass) lives in a modal opened from the header search, the hero search pill, New Booking and the centre Book button, and opens the matching space pre-configured. Bottom bar is a flat cream bar with an amber centre Book pill (not a floating pill)
+- Space detail (individual space screen, tabbed — About / Gallery / Equipment / Reviews / Location — using the supplied warehouse reference screens for information structure only, in WorkNest's own design): hero-first header (floating back/share controls, category/rating/feature pills on the image) and an icon segmented sticky tab bar, with list-style specs/amenities on cream; About with description, quick-fact cards, Quick specs table, amenities (workspace, pass, add-ons and billing are chosen on the booking page); Gallery with caption search, tag filters, staggered grid and a full lightbox (prev/next, counter, thumbnails); Equipment with search, category filters, status pills (Available/In use/Maintenance), spec chips and Reserve toggling — per-sub-type equipment lists — different for every Conference Room, Hot Desk, Cold Storage, Recording Studio… — that act as bookable add-ons: adding equipment opens the variant sheet (Standard/Plus/Premium) and the chosen variant joins the booking bill; Reviews with rating summary and distribution bars, Most recent/Highest/With photos filters, helpful voting, report and a working write-a-review form; Location with address, live map + Directions, getting-there/parking/hours rows and nearest WorkNest spaces with real distances. A sticky Starting-at/Book now bar sits at the bottom of the detail screen and opens the dedicated booking page (space summary, workspace/pass/date/duration selection, add-ons, billing summary and the same demo payment flow); the detail About tab shows services/add-ons as tappable info rows that jump straight to that booking page. Confirmation screen (date/time info bar, space card with type/size tiles, View booking details sheet, Go back to home) and a Billing & invoice screen (invoice number, from/bill-to, booking summary, itemised breakdown incl. coupon/wallet lines, Share and Download) complete the flow. Demo payment with both outcomes: totals up to ₹50,000 confirm instantly (booking saved, user auto-logged-in); above that, a decline message offers a smaller plan retry
+- Demo payment with both outcomes: totals up to ₹50,000 confirm instantly (booking saved, user auto-logged-in); above that, a decline message offers a smaller plan retry
+- Confirmation card with booking ref and location link; Bookings tab lists every saved booking with an in-app details sheet (no links out to the website); Profile tab with demo login/logout (login card from the website profile page), stats and total spent
+
+## Skills
+
+59 OpenCode skills are installed in `./skills/` (registered in `opencode.jsonc` via `"skills": ["./skills"]`), copied from [Manav9495/manavportfoliio.in-rull-book](https://github.com/Manav9495/manavportfoliio.in-rull-book) (local clone `../manavportfoliio.in rull book/`, commit `f91c3e2`): the nine `21st-*` skills, `apple-design`, `astryx`, `hallmark`, `unslop`, `gravitas`, `hairline-adopt/create`, and the `seo-*` family (`skills-lock.json` kept for provenance). Load any by mentioning `@<id>` in a prompt (e.g. `@hallmark redesign`, `@gravitas`) or let OpenCode auto-discover them by description. To refresh, re-copy `skills/` from that repo after `git pull` there.
+
+## Going native later
+
+This codebase is the fastest path to true iOS/Android store apps:
+
+1. **Capacitor (fastest):** wrap this exact HTML/CSS/JS in a native shell (`npx cap add ios/android`), add store signing, and ship to the App Store / Google Play. No UI rewrite needed; add native plugins (push, payments, maps) as needed.
+2. **React Native / Flutter (full rewrite):** rebuild the same screens natively for the best performance and platform features, reusing the design system and (future) backend API.
+
+Either way, a real backend (auth, payments, bookings API) would replace the current `localStorage` demo storage before production.
