@@ -756,7 +756,7 @@ h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.08;letter
 .home-filter.active{background:var(--pine);color:var(--snow)}
 .home-space-list{display:flex;flex-direction:column;gap:.8rem}
 .home-space-card{display:flex;gap:.9rem;align-items:center;background:var(--snow);border:1px solid var(--line);border-radius:20px;padding:.7rem;text-align:left;width:100%;box-shadow:var(--shadow-sm);color:var(--ink)}
-.home-space-card>img{width:104px;height:96px;object-fit:cover;border-radius:14px;flex:none}
+.home-space-card>img{width:104px;height:80px;object-fit:cover;border-radius:14px;flex:none}
 .hsc-body{flex:1;min-width:0;display:flex;flex-direction:column}
 .hsc-top{display:flex;justify-content:space-between;align-items:center;gap:.6rem}
 .hsc-cat{font-size:.62rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--teal)}
@@ -1381,7 +1381,7 @@ h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.08;letter
 .space-type-card{position:relative;flex:0 0 72%;scroll-snap-align:start;background:var(--snow);border:1px solid var(--line);border-radius:22px;overflow:hidden;padding:0;text-align:left;box-shadow:var(--shadow-sm);color:var(--ink)}
 .space-type-card>img{width:100%;height:152px;object-fit:cover;display:block}
 .stc-count{position:absolute;top:.75rem;right:.75rem;background:var(--snow);color:var(--pine);font-size:.7rem;font-weight:800;padding:.38rem .7rem;border-radius:999px;box-shadow:var(--shadow-sm)}
-.stc-body{display:flex;align-items:center;gap:.8rem;padding:.95rem 1rem 1.05rem;border-top:2px dashed var(--line)}
+.stc-body{display:flex;align-items:center;gap:.8rem;padding:.95rem 1rem 1.05rem}
 .stc-txt{flex:1;min-width:0}
 .stc-txt strong{display:block;font-family:var(--font-body);font-weight:800;font-size:1.02rem;color:var(--pine);letter-spacing:-.01em}
 .stc-txt small{display:block;color:var(--muted);font-size:.78rem;font-weight:600;margin-top:.25rem}
@@ -1398,9 +1398,9 @@ h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.08;letter
 .tab-bubble{display:none}
 .app-tab.active{background:var(--sage);border-radius:999px;color:var(--pine)}
 .app-tab.active svg{opacity:1}
-.app-tab-center{flex-direction:column;background:transparent;color:var(--muted)}
-.tab-center-ic{width:26px;height:26px;background:color-mix(in srgb,var(--amber) 30%,transparent)}
-.tab-center-ic svg{width:15px;height:15px}
+.app-tab-center{flex-direction:column;background:transparent;color:var(--pine)}
+.tab-center-ic{width:38px;height:38px;background:var(--amber);color:var(--pine-deep)}
+.tab-center-ic svg{width:19px;height:19px}
 
 /* Booking page v3: stepped review flow (app-native) */
 .booking-steps{position:sticky;top:66px;z-index:45;display:flex;gap:4px;background:var(--sage);border-radius:999px;padding:4px;margin-top:1.1rem;scroll-margin-top:64px}
@@ -1458,6 +1458,11 @@ h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.08;letter
    Coupon codes stay uppercase (typed codes), and the hero italic serif word stays as the brand moment. */
 .app-booking-cat,.offer-pill,.nearby-cat,.avail-pill,.start-label,.upnext-date .ud-label,.upnext-confirmed,.hero-eyebrow,.hsc-cat,.detail-cat-pill,.gal-cap small,.eq-status,.eq-meta small,.detail-bookbar small,.bill-sec-label,.booking-bar small,.addon-estimate span,.dt-date small,.confirm-ok-pill,.cs-pill,.cs-tile small,.cf-meta small,.cf-refrow small,.inv-label,.cat-eyebrow,.opt-loc-cat,.opt-size-head{text-transform:none;letter-spacing:.01em;font-weight:600}
 .map-price-marker,.map-cluster{font-weight:700}
+
+/* Search sheet: floating inset card over the dimmed home screen (not a flush bottom sheet) */
+#searchModal{align-items:center;padding:.9rem}
+#searchModal .modal{border-radius:26px;max-height:calc(100dvh - 1.8rem)}
+#searchModal .modal::before{display:none}
 
 /* iPhone 17 Pro device frame (desktop/tablet preview only; real phones run full-screen) */
 .device-frame{display:contents}

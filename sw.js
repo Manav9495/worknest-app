@@ -1,7 +1,7 @@
 /* WorkNest app service worker: app-shell caching so the web app installs
    and opens offline. Same-origin requests are network-first with cache
    fallback, so CSS/JS layout fixes apply on the next load. */
-var CACHE = "worknest-app-v45";
+var CACHE = "worknest-app-v46";
 var SHELL = [
   "./",
   "./index.html",
