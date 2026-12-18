@@ -2,7 +2,7 @@
 
 > **Property of [manavportfolio.in](https://manavportfolio.in)** · Designed and built by Manav Tyagi.
 
-> **Skills:** managed from the central book `manavportfoliio.in-rull-book` — the source of truth for every skill. Don't edit `skills/` here; update the book and run `node scripts/sync-skills.mjs --apply`.
+> **Skills:** managed from the central book `Manav-Design-Rull-Book` — the source of truth for every skill. Don't edit `skills/` here; update the book and run `node scripts/sync-skills.mjs --apply`.
 
 ![WorkNest app home screen](screenshots/app.png)
 
@@ -43,9 +43,9 @@ Redesigned from the [WorkNest website](https://github.com/Manav9495/WorkNest) �
 
 ## Skills
 
-59 skills are installed in `./skills/`, copied from [Manav9495/manavportfoliio.in-rull-book](https://github.com/Manav9495/manavportfoliio.in-rull-book) (local clone `../manavportfoliio.in rull book/`, commit `f91c3e2`): the nine `21st-*` skills, `apple-design`, `astryx`, `hallmark`, `unslop`, `gravitas`, `hairline-adopt/create`, and the `seo-*` family (`skills-lock.json` kept for provenance). Load any by mentioning `@<id>` in a prompt (e.g. `@hallmark redesign`, `@gravitas`). To refresh, re-copy `skills/` from that repo after `git pull` there.
+59 skills are installed in `./skills/`, copied from [Manav9495/Manav-Design-Rull-Book](https://github.com/Manav9495/Manav-Design-Rull-Book) (local clone `../ManavPortfolio-Design-Rull-Book/`, commit `f91c3e2`): the nine `21st-*` skills, `apple-design`, `astryx`, `hallmark`, `unslop`, `gravitas`, `hairline-adopt/create`, and the `seo-*` family (`skills-lock.json` kept for provenance). Load any by mentioning `@<id>` in a prompt (e.g. `@hallmark redesign`, `@gravitas`). To refresh, re-copy `skills/` from that repo after `git pull` there.
 
-New skills and updates are added to `skills/` first, then synced into the main rule book, [manavportfoliio.in-rull-book](https://github.com/Manav9495/manavportfoliio.in-rull-book).
+New skills and updates are added to `skills/` first, then synced into the main rule book, [Manav-Design-Rull-Book](https://github.com/Manav9495/Manav-Design-Rull-Book).
 
 ## Going native later
 
