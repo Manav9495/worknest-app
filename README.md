@@ -41,7 +41,9 @@ Redesigned from the [WorkNest website](https://github.com/Manav9495/WorkNest) â€
 
 ## Skills
 
-59 OpenCode skills are installed in `./skills/` (registered in `opencode.jsonc` via `"skills": ["./skills"]`), copied from [Manav9495/manavportfoliio.in-rull-book](https://github.com/Manav9495/manavportfoliio.in-rull-book) (local clone `../manavportfoliio.in rull book/`, commit `f91c3e2`): the nine `21st-*` skills, `apple-design`, `astryx`, `hallmark`, `unslop`, `gravitas`, `hairline-adopt/create`, and the `seo-*` family (`skills-lock.json` kept for provenance). Load any by mentioning `@<id>` in a prompt (e.g. `@hallmark redesign`, `@gravitas`) or let OpenCode auto-discover them by description. To refresh, re-copy `skills/` from that repo after `git pull` there.
+59 skills are installed in `./skills/`, copied from [Manav9495/manavportfoliio.in-rull-book](https://github.com/Manav9495/manavportfoliio.in-rull-book) (local clone `../manavportfoliio.in rull book/`, commit `f91c3e2`): the nine `21st-*` skills, `apple-design`, `astryx`, `hallmark`, `unslop`, `gravitas`, `hairline-adopt/create`, and the `seo-*` family (`skills-lock.json` kept for provenance). Load any by mentioning `@<id>` in a prompt (e.g. `@hallmark redesign`, `@gravitas`). To refresh, re-copy `skills/` from that repo after `git pull` there.
+
+New skills and updates are added to `skills/` first, then synced into the main rule book, [manavportfoliio.in-rull-book](https://github.com/Manav9495/manavportfoliio.in-rull-book).
 
 ## Going native later
 
